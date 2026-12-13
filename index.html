@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="營業秘密概念與企業落實介紹，協助企業建立可持續運作的保護體系。"
+    />
+    <title>營業秘密概念與企業落實</title>
+    <style>
+      :root {
+        --deep-red: #50383a;
+        --muted-red: #70494b;
+        --soft-red: #865f61;
+        --rose-gray: #95686a;
+        --light-rose: #eee8e6;
+        --warm-white: #fffdfc;
+        --soft-gray: #f7f5f3;
+        --text: #50383a;
+        --text-muted: #625d5d;
+        --text-light: #7d7775;
+        --line: #ddd8d5;
+        --font-chinese: "Microsoft JhengHei", "Segoe UI", sans-serif;
+        --font-english: Aptos, "Segoe UI", sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        min-width: 320px;
+        margin: 0;
+        overflow-x: hidden;
+        color: var(--text);
+        background: var(--warm-white);
+        font-family: var(--font-chinese);
+        font-size: 16px;
+        line-height: 1.7;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .site-header {
+        height: 72px;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        border-bottom: 1px solid var(--line);
+        background: rgba(255, 253, 252, 0.98);
+        box-shadow: 0 4px 18px rgba(80, 56, 58, 0.06);
+      }
+
+      .header-inner {
+        width: min(calc(100% - 32px), 1180px);
+        height: 100%;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .brand {
+        font-size: 18px;
+        font-weight: 800;
+        line-height: 1.1;
+        letter-spacing: 0.08em;
+      }
+
+      .nav {
+        display: none;
+        position: absolute;
+        top: 72px;
+        right: 0;
+        left: 0;
+        padding: 12px 16px 18px;
+        border-bottom: 1px solid var(--line);
+        background: var(--warm-white);
+        box-shadow: 0 12px 24px rgba(80, 56, 58, 0.08);
+      }
+
+      .nav.open {
+        display: grid;
+        gap: 4px;
+      }
+
+      .nav-link {
+        min-height: 44px;
+        display: grid;
+        align-items: center;
+        padding: 0 12px;
+        border-radius: 4px;
+        color: var(--text-muted);
+        font-size: 15px;
+        font-weight: 700;
+      }
+
+      .nav-link.active {
+        color: var(--warm-white);
+        background: var(--muted-red);
+      }
+
+      .menu-button {
+        width: 44px;
+        height: 44px;
+        display: grid;
+        place-items: center;
+        padding: 0;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        color: var(--text);
+        background: var(--warm-white);
+        font-size: 22px;
+        cursor: pointer;
+      }
+
+      .header-action {
+        display: none;
+      }
+
+      .status-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #9a7775;
+        box-shadow: 0 0 0 4px #f1edeb;
+      }
+
+      .hero {
+        min-height: 520px;
+        position: relative;
+        overflow: hidden;
+        border-bottom: 1px solid var(--line);
+        background:
+          linear-gradient(135deg, rgba(238, 232, 230, 0.82), rgba(255, 255, 255, 0) 56%),
+          var(--soft-gray);
+      }
+
+      .hero-decoration {
+        position: absolute;
+        border: 1px solid rgba(112, 73, 75, 0.08);
+        border-radius: 50%;
+      }
+
+      .hero-decoration-left {
+        width: 320px;
+        height: 320px;
+        left: -220px;
+        bottom: -230px;
+      }
+
+      .hero-decoration-right {
+        width: 440px;
+        height: 440px;
+        right: -310px;
+        top: -250px;
+      }
+
+      .hero-inner {
+        width: min(calc(100% - 32px), 1180px);
+        min-height: 520px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        align-items: center;
+        gap: 20px;
+        position: relative;
+        z-index: 2;
+        padding: 64px 0 48px;
+      }
+
+      .eyebrow {
+        margin: 0 0 14px;
+        color: var(--rose-gray);
+        font-family: var(--font-english);
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 0.18em;
+      }
+
+      .hero h1 {
+        margin: 0;
+        color: var(--text);
+        font-size: clamp(38px, 11vw, 52px);
+        line-height: 1.16;
+        letter-spacing: -0.035em;
+      }
+
+      .hero h1 span {
+        color: var(--soft-red);
+      }
+
+      .hero-summary {
+        max-width: 620px;
+        margin: 24px 0 0;
+        color: var(--text-muted);
+        font-size: 16px;
+        line-height: 1.9;
+      }
+
+      .hero-tags {
+        margin-top: 28px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .hero-tags span {
+        min-width: 78px;
+        height: 34px;
+        display: grid;
+        place-items: center;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        color: var(--soft-red);
+        background: rgba(255, 255, 255, 0.72);
+        font-size: 13px;
+      }
+
+      .hero-visual {
+        width: 280px;
+        height: 280px;
+        margin: 0 auto;
+        position: relative;
+        display: grid;
+        place-items: center;
+      }
+
+      .orbit {
+        position: absolute;
+        border: 1px solid rgba(112, 73, 75, 0.16);
+        border-radius: 50%;
+      }
+
+      .orbit-outer {
+        width: 260px;
+        height: 260px;
+      }
+
+      .orbit-inner {
+        width: 190px;
+        height: 190px;
+        border-style: dashed;
+      }
+
+      .core-shield {
+        width: 118px;
+        height: 118px;
+        display: grid;
+        place-items: center;
+        position: relative;
+        z-index: 2;
+        border-radius: 50%;
+        background: var(--warm-white);
+        box-shadow: 0 18px 50px rgba(112, 73, 75, 0.12);
+      }
+
+      .core-shield::before {
+        content: "";
+        position: absolute;
+        inset: 11px;
+        border: 1px solid var(--line);
+        border-radius: 50%;
+      }
+
+      .core-shield svg {
+        width: 64px;
+        height: 64px;
+        fill: none;
+        stroke: var(--soft-red);
+        stroke-width: 2.2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        position: relative;
+        z-index: 2;
+      }
+
+      .orbit-label {
+        width: 82px;
+        height: 82px;
+        display: grid;
+        place-items: center;
+        position: absolute;
+        z-index: 3;
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        background: var(--warm-white);
+        color: var(--soft-red);
+        box-shadow: 0 8px 24px rgba(112, 73, 75, 0.08);
+        font-size: 13px;
+        font-weight: 800;
+        text-align: center;
+      }
+
+      .label-top {
+        top: -7px;
+        left: calc(50% - 41px);
+      }
+
+      .label-right {
+        top: calc(50% - 41px);
+        right: -7px;
+      }
+
+      .label-bottom {
+        bottom: -7px;
+        left: calc(50% - 41px);
+      }
+
+      .label-left {
+        top: calc(50% - 41px);
+        left: -7px;
+      }
+
+      .concept-section {
+        width: min(calc(100% - 32px), 1180px);
+        margin: 0 auto;
+        padding: 64px 0;
+      }
+
+      .section-heading {
+        display: flex;
+        align-items: start;
+        flex-direction: column;
+        gap: 12px;
+        margin-bottom: 34px;
+      }
+
+      .section-heading h2,
+      .implementation-copy h2 {
+        margin: 0;
+        color: var(--text);
+        font-size: 30px;
+        line-height: 1.3;
+        letter-spacing: -0.02em;
+      }
+
+      .section-heading > p {
+        max-width: 390px;
+        margin: 0;
+        color: var(--text-light);
+        font-size: 15px;
+      }
+
+      .concept-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+      }
+
+      .concept-card {
+        min-height: 220px;
+        padding: 32px;
+        position: relative;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        background: var(--warm-white);
+      }
+
+      .concept-card.featured {
+        border-top: 3px solid var(--soft-red);
+        background: #f7f5f4;
+      }
+
+      .card-number {
+        position: absolute;
+        top: 22px;
+        right: 24px;
+        color: #d4d0cd;
+        font-family: var(--font-english);
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+      }
+
+      .card-icon {
+        width: 52px;
+        height: 52px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: var(--light-rose);
+      }
+
+      .card-icon svg {
+        width: 30px;
+        height: 30px;
+        fill: none;
+        stroke: var(--soft-red);
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .concept-card h3 {
+        margin: 24px 0 8px;
+        font-size: 21px;
+        line-height: 1.4;
+      }
+
+      .concept-card p {
+        margin: 0;
+        color: var(--text-light);
+        font-size: 15px;
+      }
+
+      .implementation-section {
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        background: var(--deep-red);
+        color: #fff;
+      }
+
+      .implementation-inner {
+        width: min(calc(100% - 32px), 1180px);
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        align-items: center;
+        gap: 36px;
+        padding: 48px 0;
+      }
+
+      .implementation-copy .eyebrow {
+        color: #d3c1bf;
+      }
+
+      .implementation-copy h2 {
+        color: #fff;
+      }
+
+      .implementation-copy > p:not(.eyebrow) {
+        max-width: 430px;
+        margin: 16px 0 0;
+        color: #ddd6d3;
+        font-size: 15px;
+      }
+
+      .implementation-copy .source-note {
+        margin-top: 10px;
+        font-size: 13px;
+      }
+
+      .implementation-copy .source-note a {
+        color: #f1e9e7;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      .process-list {
+        margin: 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        list-style: none;
+      }
+
+      .process-list li {
+        min-height: 126px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        position: relative;
+        padding: 18px;
+        border-top: 1px solid rgba(255, 255, 255, 0.13);
+        border-left: 1px solid rgba(255, 255, 255, 0.13);
+      }
+
+      .step-index {
+        width: 32px;
+        height: 32px;
+        display: grid;
+        place-items: center;
+        margin-bottom: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.32);
+        border-radius: 50%;
+        color: #eee7e5;
+        font-family: var(--font-english);
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      .process-list strong,
+      .process-list small {
+        display: block;
+      }
+
+      .process-list strong {
+        font-size: 15px;
+      }
+
+      .process-list small {
+        margin-top: 4px;
+        color: #cfc4c1;
+        font-size: 13px;
+      }
+
+      .reference-section {
+        width: min(calc(100% - 32px), 1180px);
+        margin: 0 auto;
+        padding: 64px 0;
+      }
+
+      .reference-list {
+        margin: 24px 0 0;
+        padding: 0;
+        display: grid;
+        gap: 12px;
+        list-style: none;
+      }
+
+      .reference-list a {
+        min-height: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 14px 18px;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        background: var(--warm-white);
+        color: var(--text);
+        font-size: 15px;
+        font-weight: 700;
+      }
+
+      .reference-list a::after {
+        content: "↗";
+        color: var(--soft-red);
+        font-family: var(--font-english);
+      }
+
+      .back-to-top {
+        width: 44px;
+        height: 44px;
+        display: grid;
+        place-items: center;
+        position: fixed;
+        right: 16px;
+        bottom: 16px;
+        z-index: 90;
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        color: var(--warm-white);
+        background: var(--muted-red);
+        box-shadow: 0 8px 24px rgba(80, 56, 58, 0.18);
+        font-size: 18px;
+        cursor: pointer;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(8px);
+        transition: opacity 180ms ease, visibility 180ms ease, transform 180ms ease;
+      }
+
+      .back-to-top.visible {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+
+      @media (min-width: 768px) {
+        .site-header {
+          height: 84px;
+        }
+
+        .header-inner,
+        .hero-inner,
+        .concept-section,
+        .implementation-inner {
+          width: min(calc(100% - 48px), 1180px);
+        }
+
+        .brand {
+          font-size: 20px;
+        }
+
+        .nav {
+          height: 100%;
+          display: flex;
+          align-items: center;
+          position: static;
+          gap: 30px;
+          padding: 0;
+          border: 0;
+          background: transparent;
+          box-shadow: none;
+        }
+
+        .nav-link {
+          height: 100%;
+          min-height: 0;
+          display: grid;
+          place-items: center;
+          position: relative;
+          padding: 0;
+          border-radius: 0;
+          color: var(--text-muted);
+          font-size: 15px;
+          font-weight: 700;
+        }
+
+        .nav-link.active {
+          color: var(--text);
+          background: transparent;
+        }
+
+        .nav-link.active::after {
+          content: "";
+          position: absolute;
+          right: 0;
+          bottom: -1px;
+          left: 0;
+          height: 3px;
+          background: var(--muted-red);
+        }
+
+        .menu-button {
+          display: none;
+        }
+
+        .header-action {
+          min-height: 36px;
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          padding: 7px 13px;
+          border: 1px solid var(--line);
+          border-radius: 999px;
+          color: var(--text-muted);
+          font-size: 13px;
+          font-weight: 700;
+        }
+
+        .hero-inner {
+          min-height: 760px;
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .hero-visual {
+          width: 340px;
+          height: 340px;
+        }
+
+        .orbit-outer {
+          width: 290px;
+          height: 290px;
+        }
+
+        .section-heading {
+          align-items: end;
+          flex-direction: row;
+          justify-content: space-between;
+          gap: 40px;
+        }
+
+        .section-heading h2,
+        .implementation-copy h2 {
+          font-size: 36px;
+        }
+
+        .section-heading > p {
+          margin-bottom: 4px;
+        }
+
+        .concept-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .process-list {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (min-width: 1440px) {
+        .hero-inner {
+          min-height: 520px;
+          grid-template-columns: minmax(0, 1.18fr) minmax(360px, 0.82fr);
+          gap: 40px;
+        }
+
+        .hero h1 {
+          font-size: 68px;
+        }
+
+        .hero-summary {
+          font-size: 18px;
+        }
+
+        .hero-visual {
+          width: 390px;
+          height: 390px;
+        }
+
+        .orbit-outer {
+          width: 330px;
+          height: 330px;
+        }
+
+        .orbit-inner {
+          width: 230px;
+          height: 230px;
+        }
+
+        .concept-section {
+          padding: 86px 0 96px;
+        }
+
+        .concept-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .concept-card {
+          min-height: 270px;
+        }
+
+        .implementation-inner {
+          min-height: 300px;
+          grid-template-columns: 0.85fr 1.15fr;
+          gap: 70px;
+          padding: 54px 0;
+        }
+
+        .process-list {
+          grid-template-columns: repeat(5, minmax(0, 1fr));
+        }
+
+        .process-list li {
+          min-height: 126px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="#hero" aria-label="營業秘密專區首頁">營業秘密</a>
+
+        <button class="menu-button" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="開啟導覽選單">
+          <span aria-hidden="true">☰</span>
+        </button>
+
+        <nav class="nav" id="main-nav" aria-label="主要導覽">
+          <a class="nav-link active" href="#hero">首頁</a>
+          <a class="nav-link" href="#category">營業秘密舉例</a>
+          <a class="nav-link" href="#skills">保密措施</a>
+          <a class="nav-link" href="#reference">參考資料</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="hero">
+        <div class="hero-decoration hero-decoration-left" aria-hidden="true"></div>
+        <div class="hero-decoration hero-decoration-right" aria-hidden="true"></div>
+        <div class="hero-inner">
+          <div class="hero-copy">
+            <p class="eyebrow">Trade Secret Management</p>
+            <h1>營業秘密的<br /><span>保護與管理</span></h1>
+            <p class="hero-summary">
+              營業秘密係指方法、技術、製程、配方、程式、設計或其他可用於生產、銷售或經營之資訊。
+            </p>
+            <div class="hero-tags" aria-label="核心主題">
+              <span>方法技術</span>
+              <span>製程配方</span>
+              <span>程式設計</span>
+            </div>
+          </div>
+
+          <div class="hero-visual" aria-label="營業秘密保護體系示意">
+            <div class="orbit orbit-outer"></div>
+            <div class="orbit orbit-inner"></div>
+            <div class="core-shield">
+              <svg viewBox="0 0 64 64" aria-hidden="true">
+                <path d="M32 5 52 13v14c0 13-7.9 24.5-20 30C19.9 51.5 12 40 12 27V13l20-8Z" />
+                <path d="M24 32l5.3 5.3L42 24" />
+              </svg>
+            </div>
+            <div class="orbit-label label-top">秘密性</div>
+            <div class="orbit-label label-right">經濟價值</div>
+            <div class="orbit-label label-bottom">保密措施</div>
+            <div class="orbit-label label-left">營業秘密</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="concept-section" id="category">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Trade Secret Examples</p>
+            <h2>營業秘密舉例</h2>
+          </div>
+          <p>智慧財產局指出，營業秘密可能包括可用於生產、銷售或經營之各類資訊。</p>
+        </div>
+
+        <div class="concept-grid">
+          <article class="concept-card">
+            <div class="card-number">01</div>
+            <h3>方法</h3>
+            <p>可用於生產、銷售或經營之方法資訊。</p>
+          </article>
+          <article class="concept-card featured">
+            <div class="card-number">02</div>
+            <h3>技術</h3>
+            <p>可用於生產、銷售或經營之技術資訊。</p>
+          </article>
+          <article class="concept-card">
+            <div class="card-number">03</div>
+            <h3>製程</h3>
+            <p>可用於生產、銷售或經營之製程資訊。</p>
+          </article>
+          <article class="concept-card">
+            <div class="card-number">04</div>
+            <h3>配方</h3>
+            <p>可用於生產、銷售或經營之配方資訊。</p>
+          </article>
+          <article class="concept-card featured">
+            <div class="card-number">05</div>
+            <h3>程式</h3>
+            <p>可用於生產、銷售或經營之程式資訊。</p>
+          </article>
+          <article class="concept-card">
+            <div class="card-number">06</div>
+            <h3>設計</h3>
+            <p>可用於生產、銷售或經營之設計資訊。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="implementation-section" id="skills">
+        <div class="implementation-inner">
+          <div class="implementation-copy">
+            <p class="eyebrow">Implementation Roadmap</p>
+            <h2>企業落實可檢視的五大面向</h2>
+            <p>
+              智慧財產局「中小企業營業秘密保護機制檢核表」列出的企業檢核面向如下。
+            </p>
+            <p class="source-note">
+              資料來源：
+              <a href="https://www.tipo.gov.tw/tw/tradesecrets/873.html" target="_blank" rel="noopener noreferrer">智慧財產局官方網站</a>
+            </p>
+          </div>
+
+          <ol class="process-list">
+            <li>
+              <span class="step-index">1</span>
+              <div>
+                <strong>保護政策</strong>
+                <small>營業秘密保護制度</small>
+              </div>
+            </li>
+            <li>
+              <span class="step-index">2</span>
+              <div>
+                <strong>員工管理</strong>
+                <small>員工保密管理</small>
+              </div>
+            </li>
+            <li>
+              <span class="step-index">3</span>
+              <div>
+                <strong>檔案管理</strong>
+                <small>紙本及電子檔案管理</small>
+              </div>
+            </li>
+            <li>
+              <span class="step-index">4</span>
+              <div>
+                <strong>教育訓練及稽核</strong>
+                <small>教育、訓練與稽核</small>
+              </div>
+            </li>
+            <li>
+              <span class="step-index">5</span>
+              <div>
+                <strong>委外及協力管理</strong>
+                <small>委外及協力人員管理</small>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="reference-section" id="reference">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Reference Materials</p>
+            <h2>參考資料</h2>
+          </div>
+          <p>以下資料均取自智慧財產局官方網站。</p>
+        </div>
+        <ul class="reference-list">
+          <li>
+            <a href="https://www.tipo.gov.tw/tw/tradesecrets" target="_blank" rel="noopener noreferrer">
+              營業秘密主題網
+            </a>
+          </li>
+          <li>
+            <a href="https://www.tipo.gov.tw/tw/tradesecrets/873.html" target="_blank" rel="noopener noreferrer">
+              中小企業營業秘密保護機制檢核表
+            </a>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <button class="back-to-top" type="button" aria-label="回到頁面頂部">↑</button>
+
+    <script>
+      const menuButton = document.querySelector(".menu-button");
+      const nav = document.querySelector(".nav");
+      const navLinks = document.querySelectorAll(".nav-link");
+      const backToTopButton = document.querySelector(".back-to-top");
+
+      menuButton.addEventListener("click", () => {
+        const isOpen = nav.classList.toggle("open");
+        menuButton.setAttribute("aria-expanded", String(isOpen));
+        menuButton.setAttribute("aria-label", isOpen ? "關閉導覽選單" : "開啟導覽選單");
+      });
+
+      navLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+          navLinks.forEach((item) => item.classList.remove("active"));
+          link.classList.add("active");
+          nav.classList.remove("open");
+          menuButton.setAttribute("aria-expanded", "false");
+          menuButton.setAttribute("aria-label", "開啟導覽選單");
+        });
+      });
+
+      const sections = ["hero", "category", "skills", "reference"]
+        .map((id) => document.getElementById(id))
+        .filter(Boolean);
+
+      const observer = new IntersectionObserver((entries) => {
+        const visibleEntry = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+
+        if (!visibleEntry) return;
+
+        navLinks.forEach((link) => {
+          link.classList.toggle("active", link.getAttribute("href") === "#" + visibleEntry.target.id);
+        });
+      }, { rootMargin: "-20% 0px -65% 0px", threshold: [0.05, 0.25, 0.5] });
+
+      sections.forEach((section) => observer.observe(section));
+
+      window.addEventListener("scroll", () => {
+        backToTopButton.classList.toggle("visible", window.scrollY > 500);
+      }, { passive: true });
+
+      backToTopButton.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    </script>
+  </body>
+</html>
